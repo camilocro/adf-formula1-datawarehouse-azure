@@ -76,6 +76,12 @@
 				},
 				{
 					"name": "seleccionarConstructorPorCarrera"
+				},
+				{
+					"name": "buscarCarrera"
+				},
+				{
+					"name": "calcularFecha"
 				}
 			],
 			"scriptLines": [
@@ -222,7 +228,12 @@
 				"          res_constructor_id = constructor_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera",
+				"silverVueltas, seleccionarDimCarrera lookup(race_id == race_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarCarrera",
+				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha"
 			]
 		}
 	}
