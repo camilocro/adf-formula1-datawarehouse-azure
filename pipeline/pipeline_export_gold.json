@@ -1,6 +1,20 @@
 {
 	"name": "pipeline_export_gold",
 	"properties": {
+		"activities": [
+			{
+				"name": "ForEach_tablas",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.tablas",
+						"type": "Expression"
+					}
+				}
+			}
+		],
 		"parameters": {
 			"tablas": {
 				"type": "array",
