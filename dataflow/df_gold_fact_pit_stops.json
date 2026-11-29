@@ -13,6 +13,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "silverParadas"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_silver_results_sql",
+						"type": "DatasetReference"
+					},
+					"name": "constructorPorCarrera"
 				}
 			],
 			"sinks": [],
@@ -28,7 +35,29 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> silverParadas"
+				"     format: 'table') ~> silverParadas",
+				"source(output(",
+				"          result_id as integer,",
+				"          race_id as integer,",
+				"          driver_id as integer,",
+				"          constructor_id as integer,",
+				"          status_id as integer,",
+				"          car_number as short,",
+				"          grid_position as short,",
+				"          final_position as short,",
+				"          position_order as short,",
+				"          points as decimal(6,2),",
+				"          laps_completed as short,",
+				"          race_time_ms as long,",
+				"          fastest_lap_number as short,",
+				"          fastest_lap_rank as short,",
+				"          fastest_lap_ms as integer,",
+				"          fastest_lap_speed_kph as decimal(6,3)",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> constructorPorCarrera"
 			]
 		}
 	}
