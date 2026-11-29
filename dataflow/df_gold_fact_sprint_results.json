@@ -94,6 +94,9 @@
 				},
 				{
 					"name": "buscarCircuito"
+				},
+				{
+					"name": "buscarEstado"
 				}
 			],
 			"scriptLines": [
@@ -260,7 +263,11 @@
 				"buscarConstructor, seleccionarDimCircuito lookup(race_circuit_id == circuit_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarCircuito"
+				"     broadcast: 'auto')~> buscarCircuito",
+				"buscarCircuito, seleccionarDimEstado lookup(status_id == status_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarEstado"
 			]
 		}
 	}
