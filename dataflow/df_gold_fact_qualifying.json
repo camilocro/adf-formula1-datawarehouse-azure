@@ -20,12 +20,52 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimCarrera"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_date_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimFecha"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_driver_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimPiloto"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_constructor_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimConstructor"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_circuit_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimCircuito"
 				}
 			],
 			"sinks": [],
 			"transformations": [
 				{
 					"name": "select1"
+				},
+				{
+					"name": "seleccionarDimFecha"
+				},
+				{
+					"name": "seleccionarDimPiloto"
+				},
+				{
+					"name": "seleccionarDimConstructor"
+				},
+				{
+					"name": "seleccionarDimCircuito"
 				}
 			],
 			"scriptLines": [
@@ -59,6 +99,63 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> dimCarrera",
+				"source(output(",
+				"          date_sk as integer,",
+				"          full_date as date,",
+				"          year as integer,",
+				"          decade as string,",
+				"          quarter as integer,",
+				"          month as integer,",
+				"          month_name as string,",
+				"          day_of_week as string,",
+				"          is_race_day as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimFecha",
+				"source(output(",
+				"          driver_sk as integer,",
+				"          driver_id as integer,",
+				"          driver_ref as string,",
+				"          permanent_number as integer,",
+				"          driver_code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          full_name as string,",
+				"          dob as date,",
+				"          nationality as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimPiloto",
+				"source(output(",
+				"          constructor_sk as integer,",
+				"          constructor_id as integer,",
+				"          constructor_ref as string,",
+				"          constructor_name as string,",
+				"          nationality as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimConstructor",
+				"source(output(",
+				"          circuit_sk as integer,",
+				"          circuit_id as integer,",
+				"          circuit_ref as string,",
+				"          circuit_name as string,",
+				"          location as string,",
+				"          country as string,",
+				"          latitude as decimal(9,6),",
+				"          longitude as decimal(9,6),",
+				"          altitude_m as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimCircuito",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
 				"          race_bk = race_id,",
@@ -66,7 +163,31 @@
 				"          race_circuit_id = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> select1"
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"dimFecha select(mapColumn(",
+				"          date_bk = date_sk",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimFecha",
+				"dimPiloto select(mapColumn(",
+				"          driver_sk,",
+				"          driver_bk = driver_id,",
+				"          dob",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimPiloto",
+				"dimConstructor select(mapColumn(",
+				"          constructor_sk,",
+				"          constructor_bk = constructor_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimConstructor",
+				"dimCircuito select(mapColumn(",
+				"          circuit_sk,",
+				"          circuit_bk = circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito"
 			]
 		}
 	}
