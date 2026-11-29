@@ -76,6 +76,15 @@
 				},
 				{
 					"name": "seleccionarDimEstado"
+				},
+				{
+					"name": "buscarCarrera"
+				},
+				{
+					"name": "calcularFecha"
+				},
+				{
+					"name": "buscarFecha"
 				}
 			],
 			"scriptLines": [
@@ -221,7 +230,16 @@
 				"          is_finished_flag",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimEstado"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimEstado",
+				"silverSprint, seleccionarDimCarrera lookup(race_id == race_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarCarrera",
+				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha",
+				"calcularFecha, seleccionarDimFecha lookup(ERROR_FUNCTION('') == date_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarFecha"
 			]
 		}
 	}
