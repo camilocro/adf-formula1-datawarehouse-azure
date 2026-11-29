@@ -82,6 +82,9 @@
 				},
 				{
 					"name": "calcularFecha"
+				},
+				{
+					"name": "buscarFecha"
 				}
 			],
 			"scriptLines": [
@@ -234,7 +237,11 @@
 				"     multiple: false,",
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> buscarCarrera",
-				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha"
+				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha",
+				"calcularFecha, seleccionarDimFecha lookup(date_key == date_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarFecha"
 			]
 		}
 	}
