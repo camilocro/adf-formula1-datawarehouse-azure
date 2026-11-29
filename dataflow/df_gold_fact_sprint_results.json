@@ -236,7 +236,7 @@
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> buscarCarrera",
 				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha",
-				"calcularFecha, seleccionarDimFecha lookup(ERROR_FUNCTION('') == date_bk,",
+				"calcularFecha, seleccionarDimFecha lookup(date_key == date_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> buscarFecha"
