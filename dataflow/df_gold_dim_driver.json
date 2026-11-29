@@ -15,7 +15,15 @@
 					"name": "silverPilotos"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_driver_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldDimDriver"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivarNombre"
@@ -36,7 +44,29 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> silverPilotos",
-				"silverPilotos derive(full_name = concat(forename, ' ', surname)) ~> derivarNombre"
+				"silverPilotos derive(full_name = concat(forename, ' ', surname)) ~> derivarNombre",
+				"derivarNombre sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          driver_sk as integer,",
+				"          driver_id as integer,",
+				"          driver_ref as string,",
+				"          permanent_number as integer,",
+				"          driver_code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          full_name as string,",
+				"          dob as date,",
+				"          nationality as string",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError') ~> goldDimDriver"
 			]
 		}
 	}
