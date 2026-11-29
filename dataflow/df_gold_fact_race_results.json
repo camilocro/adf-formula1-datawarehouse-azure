@@ -57,7 +57,15 @@
 					"name": "dimCircuito"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_fact_race_results_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldFactRaceResults"
+				}
+			],
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
@@ -284,7 +292,65 @@
 				"          is_dnf = iif(!coalesce(is_finished_flag, true()) && !in(['Did not qualify','Did not prequalify','Withdrew','107% Rule'], status_description), 1, 0),",
 				"          positions_gained = iif(!isNull(final_position) && grid_position > 0, grid_position - final_position, toShort(null())),",
 				"          driver_age_at_race = toDecimal(iif(isNull(dob), toDouble(null()), round(monthsBetween(race_date, dob, false()) / 12, 1)), 4, 1),",
-				"          is_fastest_lap = iif(coalesce(fastest_lap_rank, 0) == 1, 1, 0)) ~> calcularMedidas"
+				"          is_fastest_lap = iif(coalesce(fastest_lap_rank, 0) == 1, 1, 0)) ~> calcularMedidas",
+				"calcularMedidas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          result_sk as long,",
+				"          result_id as integer,",
+				"          race_sk as integer,",
+				"          date_sk as integer,",
+				"          driver_sk as integer,",
+				"          constructor_sk as integer,",
+				"          circuit_sk as integer,",
+				"          status_sk as integer,",
+				"          grid_position as integer,",
+				"          final_position as integer,",
+				"          position_order as integer,",
+				"          points as decimal(6,2),",
+				"          laps_completed as integer,",
+				"          race_time_ms as long,",
+				"          fastest_lap_ms as integer,",
+				"          fastest_lap_speed_kph as decimal(6,3),",
+				"          is_win as integer,",
+				"          is_podium as integer,",
+				"          is_dnf as integer,",
+				"          positions_gained as integer,",
+				"          driver_age_at_race as decimal(4,1),",
+				"          is_fastest_lap as integer,",
+				"          {_loaded_at} as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          result_id,",
+				"          race_sk,",
+				"          date_sk,",
+				"          driver_sk,",
+				"          constructor_sk,",
+				"          circuit_sk,",
+				"          status_sk,",
+				"          grid_position,",
+				"          final_position,",
+				"          position_order,",
+				"          points,",
+				"          laps_completed,",
+				"          race_time_ms,",
+				"          fastest_lap_ms,",
+				"          fastest_lap_speed_kph,",
+				"          is_win,",
+				"          is_podium,",
+				"          is_dnf,",
+				"          positions_gained,",
+				"          driver_age_at_race,",
+				"          is_fastest_lap",
+				"     )) ~> goldFactRaceResults"
 			]
 		}
 	}
