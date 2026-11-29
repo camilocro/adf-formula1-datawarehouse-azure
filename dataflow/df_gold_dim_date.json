@@ -38,6 +38,9 @@
 				},
 				{
 					"name": "derivarAtributos"
+				},
+				{
+					"name": "buscarDiaCarrera"
 				}
 			],
 			"scriptLines": [
@@ -88,7 +91,11 @@
 				"          quarter = toShort(ceil(month(full_date) / 3.0)),",
 				"          month = toShort(month(full_date)),",
 				"          month_name = toString(full_date, 'MMMM'),",
-				"          day_of_week = toString(full_date, 'EEEE')) ~> derivarAtributos"
+				"          day_of_week = toString(full_date, 'EEEE')) ~> derivarAtributos",
+				"derivarAtributos, seleccionarFechasCarrera lookup(full_date == race_day,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarDiaCarrera"
 			]
 		}
 	}
