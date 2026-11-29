@@ -15,7 +15,15 @@
 					"name": "silverCarreras"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_race_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldDimRace"
+				}
+			],
 			"transformations": [
 				{
 					"name": "derivarSprint"
@@ -36,7 +44,37 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> silverCarreras",
-				"silverCarreras derive(is_sprint_weekend = iif(isNull(sprint_date), 0, 1)) ~> derivarSprint"
+				"silverCarreras derive(is_sprint_weekend = iif(isNull(sprint_date), 0, 1)) ~> derivarSprint",
+				"derivarSprint sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          race_sk as integer,",
+				"          race_id as integer,",
+				"          season_year as integer,",
+				"          round_number as integer,",
+				"          race_name as string,",
+				"          race_date as date,",
+				"          race_time_utc as timestamp,",
+				"          circuit_id as integer,",
+				"          is_sprint_weekend as integer",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_id,",
+				"          season_year,",
+				"          round_number,",
+				"          race_name,",
+				"          race_date,",
+				"          circuit_id,",
+				"          is_sprint_weekend",
+				"     )) ~> goldDimRace"
 			]
 		}
 	}
