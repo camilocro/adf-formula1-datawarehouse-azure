@@ -79,6 +79,9 @@
 				},
 				{
 					"name": "buscarCarrera"
+				},
+				{
+					"name": "calcularFecha"
 				}
 			],
 			"scriptLines": [
@@ -229,7 +232,8 @@
 				"silverParadas, seleccionarDimCarrera lookup(race_id == race_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarCarrera"
+				"     broadcast: 'auto')~> buscarCarrera",
+				"buscarCarrera derive(date_key = toInteger(toString(race_date, 'yyyyMMdd'))) ~> calcularFecha"
 			]
 		}
 	}
