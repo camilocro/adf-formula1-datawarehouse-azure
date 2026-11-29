@@ -34,6 +34,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimFecha"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_driver_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimPiloto"
 				}
 			],
 			"sinks": [],
@@ -46,6 +53,9 @@
 				},
 				{
 					"name": "seleccionarDimFecha"
+				},
+				{
+					"name": "seleccionarDimPiloto"
 				}
 			],
 			"scriptLines": [
@@ -112,6 +122,22 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> dimFecha",
+				"source(output(",
+				"          driver_sk as integer,",
+				"          driver_id as integer,",
+				"          driver_ref as string,",
+				"          permanent_number as short,",
+				"          driver_code as string,",
+				"          forename as string,",
+				"          surname as string,",
+				"          full_name as string,",
+				"          dob as date,",
+				"          nationality as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimPiloto",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
 				"          race_bk = race_id,",
@@ -132,7 +158,14 @@
 				"          date_bk = date_sk",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimFecha"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimFecha",
+				"dimPiloto select(mapColumn(",
+				"          driver_sk,",
+				"          driver_bk = driver_id,",
+				"          dob",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimPiloto"
 			]
 		}
 	}
