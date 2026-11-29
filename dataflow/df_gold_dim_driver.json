@@ -16,7 +16,11 @@
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "derivarNombre"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          driver_id as integer,",
@@ -31,7 +35,8 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> silverPilotos"
+				"     format: 'table') ~> silverPilotos",
+				"silverPilotos derive(full_name = concat(forename, ' ', surname)) ~> derivarNombre"
 			]
 		}
 	}
