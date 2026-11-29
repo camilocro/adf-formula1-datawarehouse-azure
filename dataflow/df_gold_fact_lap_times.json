@@ -88,6 +88,9 @@
 				},
 				{
 					"name": "buscarPiloto"
+				},
+				{
+					"name": "buscarConstructorCarrera"
 				}
 			],
 			"scriptLines": [
@@ -247,7 +250,12 @@
 				"buscarFecha, seleccionarDimPiloto lookup(driver_id == driver_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarPiloto"
+				"     broadcast: 'auto')~> buscarPiloto",
+				"buscarPiloto, seleccionarConstructorPorCarrera lookup(race_id == res_race_id",
+				"     && driver_id == res_driver_id,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarConstructorCarrera"
 			]
 		}
 	}
