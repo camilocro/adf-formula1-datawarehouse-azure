@@ -57,7 +57,15 @@
 					"name": "dimEstado"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_fact_sprint_results_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldFactSprint"
+				}
+			],
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
@@ -279,7 +287,57 @@
 				"          status_sk = coalesce(status_sk, -1),",
 				"          is_sprint_win = iif(coalesce(final_position, 0) == 1, 1, 0),",
 				"          is_dnf = iif(!coalesce(is_finished_flag, true()) && !in(['Did not qualify','Did not prequalify','Withdrew','107% Rule'], status_description), 1, 0),",
-				"          positions_gained = iif(!isNull(final_position) && grid_position > 0, grid_position - final_position, toShort(null()))) ~> calcularMedidas"
+				"          positions_gained = iif(!isNull(final_position) && grid_position > 0, grid_position - final_position, toShort(null()))) ~> calcularMedidas",
+				"calcularMedidas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          sprint_result_sk as long,",
+				"          sprint_result_id as integer,",
+				"          race_sk as integer,",
+				"          date_sk as integer,",
+				"          driver_sk as integer,",
+				"          constructor_sk as integer,",
+				"          circuit_sk as integer,",
+				"          status_sk as integer,",
+				"          grid_position as integer,",
+				"          final_position as integer,",
+				"          position_order as integer,",
+				"          points as decimal(6,2),",
+				"          laps_completed as integer,",
+				"          sprint_time_ms as long,",
+				"          fastest_lap_ms as integer,",
+				"          is_sprint_win as integer,",
+				"          is_dnf as integer,",
+				"          positions_gained as integer,",
+				"          {_loaded_at} as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          sprint_result_id,",
+				"          race_sk,",
+				"          date_sk,",
+				"          driver_sk,",
+				"          constructor_sk,",
+				"          circuit_sk,",
+				"          status_sk,",
+				"          grid_position,",
+				"          final_position,",
+				"          position_order,",
+				"          points,",
+				"          laps_completed,",
+				"          sprint_time_ms,",
+				"          fastest_lap_ms,",
+				"          is_sprint_win,",
+				"          is_dnf,",
+				"          positions_gained",
+				"     )) ~> goldFactSprint"
 			]
 		}
 	}
