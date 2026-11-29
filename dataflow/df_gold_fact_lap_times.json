@@ -1,0 +1,35 @@
+{
+	"name": "df_gold_fact_lap_times",
+	"properties": {
+		"folder": {
+			"name": "gold"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "dw_silver_lap_times_sql",
+						"type": "DatasetReference"
+					},
+					"name": "silverVueltas"
+				}
+			],
+			"sinks": [],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"          race_id as integer,",
+				"          driver_id as integer,",
+				"          lap_number as short,",
+				"          lap_position as short,",
+				"          lap_time_ms as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> silverVueltas"
+			]
+		}
+	}
+}
