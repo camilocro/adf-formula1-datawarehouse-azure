@@ -75,7 +75,6 @@
 				"unaFila derive(dias = mapLoop(27394, addDays(toDate('1950-01-01'), toInteger(#index) - 1))) ~> generarDias",
 				"generarDias foldDown(unroll(dias, dias),",
 				"     mapColumn(",
-				"          total_carreras,",
 				"          full_date = dias",
 				"     ),",
 				"     skipDuplicateMapInputs: false,",
