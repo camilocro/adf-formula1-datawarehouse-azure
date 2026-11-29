@@ -30,7 +30,11 @@
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "seleccionarDimCarrera"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          result_id as integer,",
@@ -79,7 +83,15 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> dimEstado"
+				"     format: 'table') ~> dimEstado",
+				"dimCarrera select(mapColumn(",
+				"          race_sk,",
+				"          race_id,",
+				"          race_date,",
+				"          circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera"
 			]
 		}
 	}
