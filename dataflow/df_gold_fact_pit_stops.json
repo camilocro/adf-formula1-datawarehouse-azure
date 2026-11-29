@@ -76,6 +76,9 @@
 				},
 				{
 					"name": "seleccionarConstructorPorCarrera"
+				},
+				{
+					"name": "buscarCarrera"
 				}
 			],
 			"scriptLines": [
@@ -222,7 +225,11 @@
 				"          res_constructor_id = constructor_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera",
+				"silverParadas, seleccionarDimCarrera lookup(race_id == race_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarCarrera"
 			]
 		}
 	}
