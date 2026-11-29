@@ -35,6 +35,9 @@
 				},
 				{
 					"name": "desplegarDias"
+				},
+				{
+					"name": "derivarAtributos"
 				}
 			],
 			"scriptLines": [
@@ -78,7 +81,14 @@
 				"          full_date = dias",
 				"     ),",
 				"     skipDuplicateMapInputs: false,",
-				"     skipDuplicateMapOutputs: false) ~> desplegarDias"
+				"     skipDuplicateMapOutputs: false) ~> desplegarDias",
+				"desplegarDias derive(date_sk = toInteger(toString(full_date, 'yyyyMMdd')),",
+				"          year = toShort(year(full_date)),",
+				"          decade = concat(toString(year(full_date) - (year(full_date) % 10)), 's'),",
+				"          quarter = toShort(ceil(month(full_date) / 3.0)),",
+				"          month = toShort(month(full_date)),",
+				"          month_name = toString(full_date, 'MMMM'),",
+				"          day_of_week = toString(full_date, 'EEEE')) ~> derivarAtributos"
 			]
 		}
 	}
