@@ -33,6 +33,9 @@
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
+				},
+				{
+					"name": "seleccionarDimEstado"
 				}
 			],
 			"scriptLines": [
@@ -91,7 +94,15 @@
 				"          race_circuit_id = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera",
+				"dimEstado select(mapColumn(",
+				"          status_sk,",
+				"          status_bk = status_id,",
+				"          status_description,",
+				"          is_finished_flag",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimEstado"
 			]
 		}
 	}
