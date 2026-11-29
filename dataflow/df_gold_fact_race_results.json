@@ -86,9 +86,9 @@
 				"     format: 'table') ~> dimEstado",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
-				"          race_id,",
+				"          race_bk = race_id,",
 				"          race_date,",
-				"          circuit_id",
+				"          race_circuit_id = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera"
