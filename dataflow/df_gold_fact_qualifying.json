@@ -50,7 +50,15 @@
 					"name": "dimCircuito"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_fact_qualifying_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldFactQualifying"
+				}
+			],
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
@@ -238,7 +246,53 @@
 				"          best_qualifying_ms = least(q1_ms, q2_ms, q3_ms),",
 				"          reached_q2 = iif(isNull(q2_ms), 0, 1),",
 				"          reached_q3 = iif(isNull(q3_ms), 0, 1),",
-				"          is_pole_position = iif(qualifying_position == 1, 1, 0)) ~> calcularMedidas"
+				"          is_pole_position = iif(qualifying_position == 1, 1, 0)) ~> calcularMedidas",
+				"calcularMedidas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          qualifying_sk as long,",
+				"          qualify_id as integer,",
+				"          race_sk as integer,",
+				"          date_sk as integer,",
+				"          driver_sk as integer,",
+				"          constructor_sk as integer,",
+				"          circuit_sk as integer,",
+				"          car_number as integer,",
+				"          qualifying_position as integer,",
+				"          q1_ms as integer,",
+				"          q2_ms as integer,",
+				"          q3_ms as integer,",
+				"          best_qualifying_ms as integer,",
+				"          reached_q2 as integer,",
+				"          reached_q3 as integer,",
+				"          is_pole_position as integer,",
+				"          {_loaded_at} as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          qualify_id,",
+				"          race_sk,",
+				"          date_sk,",
+				"          driver_sk,",
+				"          constructor_sk,",
+				"          circuit_sk,",
+				"          car_number,",
+				"          qualifying_position,",
+				"          q1_ms,",
+				"          q2_ms,",
+				"          q3_ms,",
+				"          best_qualifying_ms,",
+				"          reached_q2,",
+				"          reached_q3,",
+				"          is_pole_position",
+				"     )) ~> goldFactQualifying"
 			]
 		}
 	}
