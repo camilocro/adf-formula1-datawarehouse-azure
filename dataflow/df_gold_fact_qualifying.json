@@ -53,7 +53,7 @@
 			"sinks": [],
 			"transformations": [
 				{
-					"name": "select1"
+					"name": "seleccionarDimCarrera"
 				},
 				{
 					"name": "seleccionarDimFecha"
@@ -163,7 +163,7 @@
 				"          race_circuit_id = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> select1",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera",
 				"dimFecha select(mapColumn(",
 				"          date_bk = date_sk",
 				"     ),",
