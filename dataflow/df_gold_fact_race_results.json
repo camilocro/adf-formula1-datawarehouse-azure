@@ -76,6 +76,9 @@
 				},
 				{
 					"name": "seleccionarDimCircuito"
+				},
+				{
+					"name": "buscarCarrera"
 				}
 			],
 			"scriptLines": [
@@ -223,7 +226,11 @@
 				"          circuit_bk = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito",
+				"silverResultados, seleccionarDimCarrera lookup(race_id == race_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarCarrera"
 			]
 		}
 	}
