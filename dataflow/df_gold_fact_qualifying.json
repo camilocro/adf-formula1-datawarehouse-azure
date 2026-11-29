@@ -1,0 +1,39 @@
+{
+	"name": "df_gold_fact_qualifying",
+	"properties": {
+		"folder": {
+			"name": "gold"
+		},
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "dw_silver_qualifying_sql",
+						"type": "DatasetReference"
+					},
+					"name": "silverClasificacion"
+				}
+			],
+			"sinks": [],
+			"transformations": [],
+			"scriptLines": [
+				"source(output(",
+				"          qualify_id as integer,",
+				"          race_id as integer,",
+				"          driver_id as integer,",
+				"          constructor_id as integer,",
+				"          car_number as short,",
+				"          qualifying_position as short,",
+				"          q1_ms as integer,",
+				"          q2_ms as integer,",
+				"          q3_ms as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> silverClasificacion"
+			]
+		}
+	}
+}
