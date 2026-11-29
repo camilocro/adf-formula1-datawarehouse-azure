@@ -81,6 +81,9 @@
 				},
 				{
 					"name": "buscarConstructor"
+				},
+				{
+					"name": "buscarCircuito"
 				}
 			],
 			"scriptLines": [
@@ -219,7 +222,11 @@
 				"buscarPiloto, seleccionarDimConstructor lookup(constructor_id == constructor_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarConstructor"
+				"     broadcast: 'auto')~> buscarConstructor",
+				"buscarConstructor, seleccionarDimCircuito lookup(race_circuit_id == circuit_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarCircuito"
 			]
 		}
 	}
