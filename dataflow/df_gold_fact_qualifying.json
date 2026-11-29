@@ -84,6 +84,9 @@
 				},
 				{
 					"name": "buscarCircuito"
+				},
+				{
+					"name": "calcularMedidas"
 				}
 			],
 			"scriptLines": [
@@ -226,7 +229,16 @@
 				"buscarConstructor, seleccionarDimCircuito lookup(race_circuit_id == circuit_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarCircuito"
+				"     broadcast: 'auto')~> buscarCircuito",
+				"buscarCircuito derive(race_sk = coalesce(race_sk, -1),",
+				"          date_sk = coalesce(date_bk, -1),",
+				"          driver_sk = coalesce(driver_sk, -1),",
+				"          constructor_sk = coalesce(constructor_sk, -1),",
+				"          circuit_sk = coalesce(circuit_sk, -1),",
+				"          best_qualifying_ms = least(q1_ms, q2_ms, q3_ms),",
+				"          reached_q2 = iif(isNull(q2_ms), 0, 1),",
+				"          reached_q3 = iif(isNull(q3_ms), 0, 1),",
+				"          is_pole_position = iif(qualifying_position == 1, 1, 0)) ~> calcularMedidas"
 			]
 		}
 	}
