@@ -20,6 +20,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimCarrera"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_status_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimEstado"
 				}
 			],
 			"sinks": [],
@@ -61,7 +68,18 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> dimCarrera"
+				"     format: 'table') ~> dimCarrera",
+				"source(output(",
+				"          status_sk as integer,",
+				"          status_id as integer,",
+				"          status_description as string,",
+				"          status_category as string,",
+				"          is_finished_flag as boolean",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimEstado"
 			]
 		}
 	}
