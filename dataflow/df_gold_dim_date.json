@@ -23,7 +23,11 @@
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "seleccionarFechasCarrera"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          race_id as integer,",
@@ -52,7 +56,12 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> fechasCarrera"
+				"     format: 'table') ~> fechasCarrera",
+				"fechasCarrera select(mapColumn(",
+				"          race_day = race_date",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarFechasCarrera"
 			]
 		}
 	}
