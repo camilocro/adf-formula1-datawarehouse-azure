@@ -57,7 +57,15 @@
 					"name": "dimCircuito"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_fact_lap_times_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldFactLapTimes"
+				}
+			],
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
@@ -279,7 +287,43 @@
 				"          constructor_sk = coalesce(constructor_sk, -1),",
 				"          circuit_sk = coalesce(circuit_sk, -1),",
 				"          lap_time_sec = toDecimal(toDouble(lap_time_ms) / 1000, 8, 3),",
-				"          is_outlier_flag = iif(lap_time_ms > 300000, 1, 0)) ~> calcularMedidas"
+				"          is_outlier_flag = iif(lap_time_ms > 300000, 1, 0)) ~> calcularMedidas",
+				"calcularMedidas sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          lap_time_sk as long,",
+				"          race_sk as integer,",
+				"          date_sk as integer,",
+				"          driver_sk as integer,",
+				"          constructor_sk as integer,",
+				"          circuit_sk as integer,",
+				"          lap_number as integer,",
+				"          lap_position as integer,",
+				"          lap_time_ms as integer,",
+				"          lap_time_sec as decimal(8,3),",
+				"          is_outlier_flag as integer,",
+				"          {_loaded_at} as timestamp",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          race_sk,",
+				"          date_sk,",
+				"          driver_sk,",
+				"          constructor_sk,",
+				"          circuit_sk,",
+				"          lap_number,",
+				"          lap_position,",
+				"          lap_time_ms,",
+				"          lap_time_sec,",
+				"          is_outlier_flag",
+				"     )) ~> goldFactLapTimes"
 			]
 		}
 	}
