@@ -1,0 +1,116 @@
+{
+	"name": "dw_gold_fact_sprint_results_sql",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sql_dw_formula1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "gold"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "sprint_result_sk",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "sprint_result_id",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "race_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "date_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "driver_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "constructor_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "circuit_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "status_sk",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "grid_position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "final_position",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "position_order",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "points",
+				"type": "decimal",
+				"precision": 6,
+				"scale": 2
+			},
+			{
+				"name": "laps_completed",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "sprint_time_ms",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "fastest_lap_ms",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "is_sprint_win",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "is_dnf",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "positions_gained",
+				"type": "smallint",
+				"precision": 5
+			},
+			{
+				"name": "_loaded_at",
+				"type": "datetime2",
+				"scale": 0
+			}
+		],
+		"typeProperties": {
+			"schema": "gold",
+			"table": "fact_sprint_results"
+		}
+	}
+}
