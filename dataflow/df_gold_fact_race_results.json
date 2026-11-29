@@ -41,6 +41,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimPiloto"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_constructor_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimConstructor"
 				}
 			],
 			"sinks": [],
@@ -56,6 +63,9 @@
 				},
 				{
 					"name": "seleccionarDimPiloto"
+				},
+				{
+					"name": "seleccionarDimConstructor"
 				}
 			],
 			"scriptLines": [
@@ -138,6 +148,17 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> dimPiloto",
+				"source(output(",
+				"          constructor_sk as integer,",
+				"          constructor_id as integer,",
+				"          constructor_ref as string,",
+				"          constructor_name as string,",
+				"          nationality as string",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimConstructor",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
 				"          race_bk = race_id,",
@@ -165,7 +186,13 @@
 				"          dob",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimPiloto"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimPiloto",
+				"dimConstructor select(mapColumn(",
+				"          constructor_sk,",
+				"          constructor_bk = constructor_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimConstructor"
 			]
 		}
 	}
