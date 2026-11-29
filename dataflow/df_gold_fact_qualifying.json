@@ -75,6 +75,9 @@
 				},
 				{
 					"name": "buscarFecha"
+				},
+				{
+					"name": "buscarPiloto"
 				}
 			],
 			"scriptLines": [
@@ -205,7 +208,11 @@
 				"calcularFecha, seleccionarDimFecha lookup(date_key == date_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarFecha"
+				"     broadcast: 'auto')~> buscarFecha",
+				"buscarFecha, seleccionarDimPiloto lookup(driver_id == driver_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarPiloto"
 			]
 		}
 	}
