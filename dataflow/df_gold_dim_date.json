@@ -69,7 +69,7 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> seleccionarFechasCarrera",
 				"silverCarreras aggregate(total_carreras = count()) ~> unaFila",
-				"unaFila derive(dias = mapLoop(27394, addDays(toDate('1950-01-01', 'yyyy-MM-dd'), #index - 1))) ~> generarDias"
+				"unaFila derive(dias = mapLoop(27394, addDays(toDate('1950-01-01'), toInteger(#index) - 1))) ~> generarDias"
 			]
 		}
 	}
