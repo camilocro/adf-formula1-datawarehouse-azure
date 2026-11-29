@@ -48,6 +48,13 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimConstructor"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_circuit_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimCircuito"
 				}
 			],
 			"sinks": [],
@@ -63,6 +70,9 @@
 				},
 				{
 					"name": "seleccionarDimConstructor"
+				},
+				{
+					"name": "seleccionarDimCircuito"
 				}
 			],
 			"scriptLines": [
@@ -156,6 +166,21 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> dimConstructor",
+				"source(output(",
+				"          circuit_sk as integer,",
+				"          circuit_id as integer,",
+				"          circuit_ref as string,",
+				"          circuit_name as string,",
+				"          location as string,",
+				"          country as string,",
+				"          latitude as decimal(9,6),",
+				"          longitude as decimal(9,6),",
+				"          altitude_m as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimCircuito",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
 				"          race_bk = race_id,",
@@ -181,7 +206,13 @@
 				"          constructor_bk = constructor_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimConstructor"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimConstructor",
+				"dimCircuito select(mapColumn(",
+				"          circuit_sk,",
+				"          circuit_bk = circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito"
 			]
 		}
 	}
