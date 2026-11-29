@@ -22,7 +22,15 @@
 					"name": "fechasCarrera"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_date_sql",
+						"type": "DatasetReference"
+					},
+					"name": "goldDimDate"
+				}
+			],
 			"transformations": [
 				{
 					"name": "seleccionarFechasCarrera"
@@ -99,7 +107,39 @@
 				"     multiple: false,",
 				"     pickup: 'any',",
 				"     broadcast: 'auto')~> buscarDiaCarrera",
-				"buscarDiaCarrera derive(is_race_day = iif(isNull(race_day), 0, 1)) ~> marcarDiaCarrera"
+				"buscarDiaCarrera derive(is_race_day = iif(isNull(race_day), 0, 1)) ~> marcarDiaCarrera",
+				"marcarDiaCarrera sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     input(",
+				"          date_sk as integer,",
+				"          full_date as date,",
+				"          year as integer,",
+				"          decade as string,",
+				"          quarter as integer,",
+				"          month as integer,",
+				"          month_name as string,",
+				"          day_of_week as string,",
+				"          is_race_day as integer",
+				"     ),",
+				"     deletable:false,",
+				"     insertable:true,",
+				"     updateable:false,",
+				"     upsertable:false,",
+				"     format: 'table',",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true,",
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          date_sk,",
+				"          full_date,",
+				"          year,",
+				"          decade,",
+				"          quarter,",
+				"          month,",
+				"          month_name,",
+				"          day_of_week,",
+				"          is_race_day",
+				"     )) ~> goldDimDate"
 			]
 		}
 	}
