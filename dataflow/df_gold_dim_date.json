@@ -32,6 +32,9 @@
 				},
 				{
 					"name": "generarDias"
+				},
+				{
+					"name": "desplegarDias"
 				}
 			],
 			"scriptLines": [
@@ -69,7 +72,14 @@
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true) ~> seleccionarFechasCarrera",
 				"silverCarreras aggregate(total_carreras = count()) ~> unaFila",
-				"unaFila derive(dias = mapLoop(27394, addDays(toDate('1950-01-01'), toInteger(#index) - 1))) ~> generarDias"
+				"unaFila derive(dias = mapLoop(27394, addDays(toDate('1950-01-01'), toInteger(#index) - 1))) ~> generarDias",
+				"generarDias foldDown(unroll(dias, dias),",
+				"     mapColumn(",
+				"          total_carreras,",
+				"          full_date = dias",
+				"     ),",
+				"     skipDuplicateMapInputs: false,",
+				"     skipDuplicateMapOutputs: false) ~> desplegarDias"
 			]
 		}
 	}
