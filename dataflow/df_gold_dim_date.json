@@ -41,6 +41,9 @@
 				},
 				{
 					"name": "buscarDiaCarrera"
+				},
+				{
+					"name": "marcarDiaCarrera"
 				}
 			],
 			"scriptLines": [
@@ -95,7 +98,8 @@
 				"derivarAtributos, seleccionarFechasCarrera lookup(full_date == race_day,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarDiaCarrera"
+				"     broadcast: 'auto')~> buscarDiaCarrera",
+				"buscarDiaCarrera derive(is_race_day = iif(isNull(race_day), 0, 1)) ~> marcarDiaCarrera"
 			]
 		}
 	}
