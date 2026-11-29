@@ -1,0 +1,34 @@
+{
+	"name": "pipeline_gold",
+	"properties": {
+		"activities": [
+			{
+				"name": "limpiar_gold",
+				"type": "Script",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "sql_dw_formula1",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "NonQuery",
+							"text": "DELETE FROM gold.fact_lap_times;\n\nDELETE FROM gold.fact_sprint_results;\n\nDELETE FROM gold.fact_qualifying;\n\nDELETE FROM gold.fact_pit_stops;\n\nDELETE FROM gold.fact_race_results;\n\nDELETE FROM gold.dim_date WHERE date_sk <> -1;\n\nDELETE FROM gold.dim_race WHERE race_sk <> -1;\n\nDELETE FROM gold.dim_driver WHERE driver_sk <> -1;\n\nDELETE FROM gold.dim_constructor WHERE constructor_sk <> -1;\n\nDELETE FROM gold.dim_circuit WHERE circuit_sk <> -1;\n\nDELETE FROM gold.dim_status WHERE status_sk <> -1;"
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
+			}
+		],
+		"annotations": []
+	}
+}
