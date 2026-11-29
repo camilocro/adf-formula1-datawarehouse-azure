@@ -27,12 +27,22 @@
 						"type": "DatasetReference"
 					},
 					"name": "dimCarrera"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_date_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimFecha"
 				}
 			],
 			"sinks": [],
 			"transformations": [
 				{
 					"name": "seleccionarDimCarrera"
+				},
+				{
+					"name": "seleccionarDimFecha"
 				}
 			],
 			"scriptLines": [
@@ -84,6 +94,21 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> dimCarrera",
+				"source(output(",
+				"          date_sk as integer,",
+				"          full_date as date,",
+				"          year as short,",
+				"          decade as string,",
+				"          quarter as integer,",
+				"          month as integer,",
+				"          month_name as string,",
+				"          day_of_week as string,",
+				"          is_race_day as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimFecha",
 				"dimCarrera select(mapColumn(",
 				"          race_sk,",
 				"          race_bk = race_id,",
@@ -91,7 +116,12 @@
 				"          race_circuit_id = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera",
+				"dimFecha select(mapColumn(",
+				"          date_bk = date_sk",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimFecha"
 			]
 		}
 	}
