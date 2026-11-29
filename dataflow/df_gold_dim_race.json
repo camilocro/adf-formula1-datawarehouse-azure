@@ -16,7 +16,11 @@
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "derivarSprint"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          race_id as integer,",
@@ -31,7 +35,8 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> silverCarreras"
+				"     format: 'table') ~> silverCarreras",
+				"silverCarreras derive(is_sprint_weekend = iif(isNull(sprint_date), 0, 1)) ~> derivarSprint"
 			]
 		}
 	}
