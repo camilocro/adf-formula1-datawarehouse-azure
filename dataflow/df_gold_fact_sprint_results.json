@@ -97,6 +97,9 @@
 				},
 				{
 					"name": "buscarEstado"
+				},
+				{
+					"name": "calcularMedidas"
 				}
 			],
 			"scriptLines": [
@@ -267,7 +270,16 @@
 				"buscarCircuito, seleccionarDimEstado lookup(status_id == status_bk,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarEstado"
+				"     broadcast: 'auto')~> buscarEstado",
+				"buscarEstado derive(race_sk = coalesce(race_sk, -1),",
+				"          date_sk = coalesce(date_bk, -1),",
+				"          driver_sk = coalesce(driver_sk, -1),",
+				"          constructor_sk = coalesce(constructor_sk, -1),",
+				"          circuit_sk = coalesce(circuit_sk, -1),",
+				"          status_sk = coalesce(status_sk, -1),",
+				"          is_sprint_win = iif(coalesce(final_position, 0) == 1, 1, 0),",
+				"          is_dnf = iif(!coalesce(is_finished_flag, true()) && !in(['Did not qualify','Did not prequalify','Withdrew','107% Rule'], status_description), 1, 0),",
+				"          positions_gained = iif(!isNull(final_position) && grid_position > 0, grid_position - final_position, toShort(null()))) ~> calcularMedidas"
 			]
 		}
 	}
