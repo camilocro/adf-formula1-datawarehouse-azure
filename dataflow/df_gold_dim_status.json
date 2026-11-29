@@ -15,16 +15,12 @@
 					"name": "silverEstados"
 				}
 			],
-			"sinks": [
+			"sinks": [],
+			"transformations": [
 				{
-					"dataset": {
-						"referenceName": "dw_gold_dim_status_sql",
-						"type": "DatasetReference"
-					},
-					"name": "goldDimStatus"
+					"name": "clasificarEstado"
 				}
 			],
-			"transformations": [],
 			"scriptLines": [
 				"source(output(",
 				"          status_id as integer,",
@@ -34,27 +30,8 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> silverEstados",
-				"silverEstados sink(allowSchemaDrift: true,",
-				"     validateSchema: false,",
-				"     input(",
-				"          status_sk as integer,",
-				"          status_id as integer,",
-				"          status_description as string,",
-				"          status_category as string,",
-				"          is_finished_flag as boolean",
-				"     ),",
-				"     deletable:false,",
-				"     insertable:true,",
-				"     updateable:false,",
-				"     upsertable:false,",
-				"     format: 'table',",
-				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError',",
-				"     mapColumn(",
-				"          status_id,",
-				"          status_description",
-				"     )) ~> goldDimStatus"
+				"silverEstados derive(status_category = case(status_description == 'Finished' || startsWith(status_description, '+'), 'Finished', in(['Accident','Collision','Spun off','Collision damage','Fatal accident','Debris','Damage'], status_description), 'Accident', in(['Disqualified','Excluded','Withdrew','Retired','Not classified','Did not qualify','Did not prequalify','107% Rule','Underweight','Injured','Injury','Eye injury','Physical','Driver unwell','Illness','Safety','Safety concerns','Not restarted'], status_description), 'Other', 'Mechanical'),",
+				"          is_finished_flag = status_description == 'Finished' || startsWith(status_description, '+')) ~> clasificarEstado"
 			]
 		}
 	}
