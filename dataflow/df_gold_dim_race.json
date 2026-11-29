@@ -72,6 +72,7 @@
 				"          round_number,",
 				"          race_name,",
 				"          race_date,",
+				"          race_time_utc,",
 				"          circuit_id,",
 				"          is_sprint_weekend",
 				"     )) ~> goldDimRace"
