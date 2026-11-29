@@ -73,6 +73,9 @@
 				},
 				{
 					"name": "seleccionarDimCircuito"
+				},
+				{
+					"name": "seleccionarConstructorPorCarrera"
 				}
 			],
 			"scriptLines": [
@@ -212,7 +215,14 @@
 				"          circuit_bk = circuit_id",
 				"     ),",
 				"     skipDuplicateMapInputs: true,",
-				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito"
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito",
+				"constructorPorCarrera select(mapColumn(",
+				"          res_race_id = race_id,",
+				"          res_driver_id = driver_id,",
+				"          res_constructor_id = constructor_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera"
 			]
 		}
 	}
