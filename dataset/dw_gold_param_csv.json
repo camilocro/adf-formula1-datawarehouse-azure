@@ -1,0 +1,31 @@
+{
+	"name": "dw_gold_param_csv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "sa_formula1",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"archivo": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat(dataset().archivo,'.csv')",
+					"type": "Expression"
+				},
+				"fileSystem": "gold-export"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
