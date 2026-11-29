@@ -1,0 +1,24 @@
+{
+	"name": "pipeline_export_gold",
+	"properties": {
+		"parameters": {
+			"tablas": {
+				"type": "array",
+				"defaultValue": [
+					"dim_date",
+					"dim_race",
+					"dim_driver",
+					"dim_constructor",
+					"dim_circuit",
+					"dim_status",
+					"fact_race_results",
+					"fact_pit_stops",
+					"fact_qualifying",
+					"fact_sprint_results",
+					"fact_lap_times"
+				]
+			}
+		},
+		"annotations": []
+	}
+}
