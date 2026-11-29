@@ -20,10 +20,21 @@
 						"type": "DatasetReference"
 					},
 					"name": "constructorPorCarrera"
+				},
+				{
+					"dataset": {
+						"referenceName": "dw_gold_dim_race_sql",
+						"type": "DatasetReference"
+					},
+					"name": "dimCarrera"
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "seleccionarDimCarrera"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          race_id as integer,",
@@ -57,7 +68,30 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> constructorPorCarrera"
+				"     format: 'table') ~> constructorPorCarrera",
+				"source(output(",
+				"          race_sk as integer,",
+				"          race_id as integer,",
+				"          season_year as short,",
+				"          round_number as integer,",
+				"          race_name as string,",
+				"          race_date as date,",
+				"          race_time_utc as timestamp,",
+				"          circuit_id as integer,",
+				"          is_sprint_weekend as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     format: 'table') ~> dimCarrera",
+				"dimCarrera select(mapColumn(",
+				"          race_sk,",
+				"          race_bk = race_id,",
+				"          race_date,",
+				"          race_circuit_id = circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera"
 			]
 		}
 	}
