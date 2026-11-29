@@ -58,7 +58,26 @@
 				}
 			],
 			"sinks": [],
-			"transformations": [],
+			"transformations": [
+				{
+					"name": "seleccionarDimCarrera"
+				},
+				{
+					"name": "seleccionarDimFecha"
+				},
+				{
+					"name": "seleccionarDimPiloto"
+				},
+				{
+					"name": "seleccionarDimConstructor"
+				},
+				{
+					"name": "seleccionarDimCircuito"
+				},
+				{
+					"name": "seleccionarConstructorPorCarrera"
+				}
+			],
 			"scriptLines": [
 				"source(output(",
 				"          race_id as integer,",
@@ -164,7 +183,46 @@
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     format: 'table') ~> dimCircuito"
+				"     format: 'table') ~> dimCircuito",
+				"dimCarrera select(mapColumn(",
+				"          race_sk,",
+				"          race_bk = race_id,",
+				"          race_date,",
+				"          race_circuit_id = circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCarrera",
+				"dimFecha select(mapColumn(",
+				"          date_bk = date_sk",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimFecha",
+				"dimPiloto select(mapColumn(",
+				"          driver_sk,",
+				"          driver_bk = driver_id,",
+				"          dob",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimPiloto",
+				"dimConstructor select(mapColumn(",
+				"          constructor_sk,",
+				"          constructor_bk = constructor_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimConstructor",
+				"dimCircuito select(mapColumn(",
+				"          circuit_sk,",
+				"          circuit_bk = circuit_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarDimCircuito",
+				"constructorPorCarrera select(mapColumn(",
+				"          res_race_id = race_id,",
+				"          res_driver_id = driver_id,",
+				"          res_constructor_id = constructor_id",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> seleccionarConstructorPorCarrera"
 			]
 		}
 	}
