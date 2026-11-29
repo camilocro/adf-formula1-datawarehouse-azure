@@ -91,6 +91,9 @@
 				},
 				{
 					"name": "buscarConstructorCarrera"
+				},
+				{
+					"name": "buscarConstructor"
 				}
 			],
 			"scriptLines": [
@@ -255,7 +258,11 @@
 				"     && driver_id == res_driver_id,",
 				"     multiple: false,",
 				"     pickup: 'any',",
-				"     broadcast: 'auto')~> buscarConstructorCarrera"
+				"     broadcast: 'auto')~> buscarConstructorCarrera",
+				"buscarConstructorCarrera, seleccionarDimConstructor lookup(res_constructor_id == constructor_bk,",
+				"     multiple: false,",
+				"     pickup: 'any',",
+				"     broadcast: 'auto')~> buscarConstructor"
 			]
 		}
 	}
